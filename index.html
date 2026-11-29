@@ -571,9 +571,12 @@ function umReturnToPortal(e) {
     color: #f1f5f9 !important;
     font-family: 'Lexend', system-ui, -apple-system, sans-serif !important;
   }
-
-  *, *::before, *::after {
+  /* fa-* ikonkalariga hech qachon font-family berilmaydi (* va *::before ishlatilmaydi) */
+  p, span, a, button, input, select, textarea, li, div, b, strong, small {
     font-family: 'Lexend', system-ui, -apple-system, sans-serif;
+  }
+  [class*="fa-"], [class*="fa-"]::before, [class*="fa-"]::after {
+    font-family: var(--fa-style-family, "Font Awesome 6 Free"), "Font Awesome 6 Brands" !important;
   }
 
   /* Headings with Manrope font */
