@@ -134,7 +134,6 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
     <div class="exam-telemetry">
       <span class="chip">Çiqiş: <b id="chiqishSoni">0</b>/3</span>
       <span class="chip timer" id="vaqt"></span>
-      <button type="button" class="btn btn-outline btn-sm" id="telefon">📞 Telefon keldi</button>
     </div>
   </div>
   <div class="progress-bar"><div class="progress-fill" id="chiziq"></div></div>
@@ -213,7 +212,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 /* Savollar, PIN va natijalar faqat serverda. */
 const API = 'https://script.google.com/macros/s/AKfycbzKtY7qU7wGUpxY_HposOTy7sYlnhPveioSKaMuvGLyfz4aQ2UM4X1_v9VZAO6SIq6HDg/exec';
 const $ = id => document.getElementById(id);
-let soragan = 0, T = null, cur = 0, tick = null, ketgan = 0, tanaffusda = false;
+let soragan = 0, T = null, cur = 0, tick = null, ketgan = 0;
 async function api(d) {
   for (let i = 0; i < 3; i++) {
     try { const r = await fetch(API, {method:'POST', body:JSON.stringify(d)}); return await r.json(); }
@@ -268,7 +267,7 @@ $('boshla').onclick = async () => {
   if (!r.ok) return r.blok ? blok() : xato(r.sabab);
   T = r; T.tugaydi = Date.now() + r.qoldi * 1000; T.jamiVaqt = r.qoldi; cur = 0;
   $('nom').textContent = $('fio').textContent; $('muas').textContent = $('joy').textContent;
-  $('chiqishSoni').textContent = r.chiqish; $('telefon').hidden = !r.tanaffus;
+  $('chiqishSoni').textContent = r.chiqish;
   korsat('test'); chiz(); sanoq(); tick = setInterval(sanoq, 500); scrollTo(0,0);
 };
 function chiz() {
@@ -315,9 +314,9 @@ function yakun(r) {
     el('p', r.jami + ' ta savoldan ' + r.togri + ' tasiga töğri javob berdingiz.'), el('p', 'Sarflangan vaqt: ' + r.daqiqa + ' daqiqa.'));
 }
 function blok() { yakunSahifa(el('h2','🚫 Siz bloklandingiz'), el('p','Test oynasidan 3 marta çiqildi. Blokdan çiqariş uçun Umrbek Mamatovga murojaat qiling.')); }
-function ketdi() { if (T && !tanaffusda && !ketgan) { ketgan = Date.now(); yashir(true); } }
+function ketdi() { if (T && !ketgan) { ketgan = Date.now(); yashir(true); } }
 async function qaytdi() {
-  if (!T || tanaffusda || !ketgan || document.hidden) return;
+  if (!T || !ketgan || document.hidden) return;
   const ms = Date.now() - ketgan; ketgan = 0;
   if (ms < 1500) return yashir(false);
   await chiqishYoz();
@@ -332,18 +331,6 @@ async function chiqishYoz() {
 }
 document.addEventListener('visibilitychange', () => document.hidden ? ketdi() : qaytdi());
 addEventListener('blur', ketdi); addEventListener('focus', qaytdi);
-$('telefon').onclick = () => {
-  const chek = T.tanaffus; T.tanaffus = 0; tanaffusda = true; $('telefon').hidden = true;
-  api({a:'tanaffus', id:T.id}); yashir(true);
-  const bosh = Date.now(); let bitdi = false;
-  const qayt = async () => {
-    if (bitdi) return; bitdi = true; clearTimeout(t); tanaffusda = false; ketgan = 0; $('oyna').classList.remove('open');
-    if (!T) return;
-    if (Date.now() - bosh > chek*1000 + 2000 || document.hidden) await chiqishYoz(); else yashir(false);
-  };
-  const t = setTimeout(qayt, chek*1000);
-  oyna('Telefon tanaffusi', 'Bir marta, ' + chek + ' soniyagaça. Test vaqti töxtamaydi.', 'Testga qaytiş', qayt);
-};
 ['copy','cut','contextmenu','selectstart','dragstart'].forEach(ev => document.addEventListener(ev, e => { if (e.target.id !== 'pin') e.preventDefault(); }));
 document.addEventListener('keydown', e => { if (e.key === 'F12' || ((e.ctrlKey||e.metaKey) && 'cxaspui'.includes(e.key.toLowerCase()))) e.preventDefault(); });
 init();
