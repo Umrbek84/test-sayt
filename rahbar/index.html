@@ -111,7 +111,7 @@ body.yashirin #savol,body.yashirin .option-btn{transition:none!important}
         <div class="kpi-card"><span class="kpi-value" id="daqiqa">40</span><span class="kpi-label">Daqiqa</span></div>
         <div class="kpi-card"><span class="kpi-value">2</span><span class="kpi-label">Ogohlantiriş</span></div>
       </div>
-      <div class="notice-strip"><span>⚠️</span><span>Boşqa oyna yoki ilovaga ötmang: 2 marta ogohlantiriladi, 3-sida test bloklanadi. Har bir rahbarga 2 marta uriniş beriladi.</span></div>
+      <div class="notice-strip"><span>⚠️</span><span>Boşqa oyna yoki ilovaga ötmang: 2 marta ogohlantiriladi, 3-sida test bloklanadi. Test 2 marta topşiriladi: avval kiriş testi, öqib çiqqaç çiqiş testi. Ikkala natija ham hisobga olinadi.</span></div>
     </div>
     <aside class="gate-card">
       <div class="gate-head"><h2>Testga kiriş</h2><p>Muassasangizni tanlang va sizga berilgan 6 xonali PIN-kodni kiriting.</p></div>
@@ -314,11 +314,13 @@ function yakunSahifa(...q) { T = null; clearInterval(tick); $('oyna').classList.
 function yakun(r) {
   yakunSahifa(el('h2','Test yakunlandi'), el('div', Math.round(100*r.togri/r.jami) + '%', 'big'),
     el('p', r.jami + ' ta savoldan ' + r.togri + ' tasiga töğri javob berdingiz.'), el('p', 'Sarflangan vaqt: ' + r.daqiqa + ' daqiqa.'));
-  if (r.urinish < r.maks) {
-    const b = el('button', 'Qayta topşiriş', 'btn btn-primary');
+  const nom = r.urinish > 1 ? 'Çiqiş testi' : 'Kiriş testi';
+  $('natijaIch').append(el('p', nom + ' natijasi saqlandi.'));
+  if (r.urinish < r.maks && r.chiqishOchiq) {
+    const b = el('button', 'Çiqiş testini boşlaş', 'btn btn-primary');
     b.type = 'button'; b.onclick = () => { korsat('kirish'); $('boshla').disabled = false; scrollTo(0,0); };
-    $('natijaIch').append(el('p', r.urinish + '-uriniş tugadi. Yana ' + (r.maks - r.urinish) + ' ta uriniş bor.'), b);
-  }
+    $('natijaIch').append(b);
+  } else if (r.urinish < r.maks) $('natijaIch').append(el('p', 'Öqib çiqqaç, çiqiş testi oçilganda PIN-kodingiz bilan qayta kiring.'));
 }
 function blok() { yakunSahifa(el('h2','🚫 Siz bloklandingiz'), el('p','Test oynasidan 3 marta çiqildi. Blokdan çiqariş uçun Umrbek Mamatovga murojaat qiling.')); }
 function ketdi() { if (T && !ketgan) { ketgan = Date.now(); yashir(true); } }
