@@ -1550,3 +1550,11 @@ footer { padding-bottom: 84px !important; }
 .nj-k span{font-size:.85rem}
 .nj-izoh{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:.85rem}
 .nj-izoh i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+
+/* Test oynasidan çiqilganda */
+.qalqon{position:fixed;inset:0;z-index:999999;background:#0f172a;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
+.qalqon-box{background:#fff;color:#0f172a;border-radius:20px;border-top:6px solid #dc2626;max-width:460px;width:100%;padding:26px 20px}
+.qalqon-belgi{font-size:2.8rem}
+.qalqon-box h3{color:#dc2626;margin:8px 0 10px}
+.qalqon-box p{margin-bottom:18px}
+@media print{body{display:none!important}}

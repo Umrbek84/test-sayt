@@ -167,6 +167,11 @@ body.yashirin #savol,body.yashirin .option-btn{transition:none!important}
 </section>
 <section class="container view" id="natija" hidden><div class="panel-card" id="natijaIch" style="max-width:560px;margin:0 auto;text-align:center"></div></section>
 </main>
+<div class="qalqon" id="qalqon" hidden><div class="qalqon-box">
+  <div class="qalqon-belgi">🚨</div><h3>Siz testdan boşqa yoqqa ötdingiz</h3>
+  <p>Testga qayting. Boşqa vkladka, dastur, yon panel yoki sunʼiy intellekt oynasini yoping. Savollar yaşirildi, vaqt esa ketyapti.</p>
+  <button type="button" class="btn btn-primary" id="qaytish">Testga qaytiş</button>
+</div></div>
 <div class="modal-overlay" id="oyna"><div class="modal-box">
   <h3 id="oh"></h3><p id="op"></p><div class="qolgan" id="qolgan" hidden>Qolgan vaqt<b id="qolganVaqt"></b></div>
   <div style="display:flex;gap:10px;justify-content:center;margin-top:18px">
@@ -273,6 +278,8 @@ $('ochish').onclick = async () => {
 };
 const korsat = id => ['kirish','test','natija'].forEach(i => $(i).hidden = i !== id);
 $('boshla').onclick = async () => {
+  if (komp() && outerWidth - innerWidth > 200) return xato('Brauzerning yon panelini yoping va masştabni 100% qiling (Ctrl+0), söng testni boşlang.');
+  olcham = {w:innerWidth, h:innerHeight, z:devicePixelRatio}; ketgan = 0;
   uyghoq = true; ekranYoq();   /* bosiş paytida: video faqat şunda boşlanadi */
   $('boshla').disabled = true; xato();
   const r = await api({a:'start', pin:$('pin').value, muassasa:$('maktab').value});
@@ -318,7 +325,21 @@ async function ekranYoq() {
 function ekranOchsin() { uyghoq = false; uyVideo.pause(); if (qulf) qulf.release().catch(() => {}); qulf = null; }
 setInterval(ekranYoq, 4000);
 ['visibilitychange','click','touchend'].forEach(h => document.addEventListener(h, ekranYoq));
-const yashir = h => document.body.classList.toggle('yashirin', h);
+/* Yaşiriş: savol va variantlar ekrandan ham, sahifa matnidan (DOM) ham olib taşlanadi. */
+function yashir(h) {
+  document.body.classList.toggle('yashirin', h);
+  $('qalqon').hidden = !h;
+  if (h) { $('savol').textContent = ''; $('variantlar').replaceChildren(); }
+  else if (T && T.savollar) chiz();
+}
+/* Kompyuterda yon panel (Gemini va h.k.) oçilsa sahifa torayadi. Telefonda tekşirilmaydi. */
+const komp = () => !!(window.matchMedia && matchMedia('(pointer:fine)').matches);
+let olcham = null;
+function toraydi() {
+  if (!olcham || !komp()) return false;
+  if (devicePixelRatio !== olcham.z) { olcham = {w:innerWidth, h:innerHeight, z:devicePixelRatio}; return false; }   /* masştab özgardi */
+  return olcham.w - innerWidth > 200 || olcham.h - innerHeight > 200;
+}
 function sanoq() {
   const s = Math.max(0, Math.ceil((T.tugaydi - Date.now())/1000));
   vaqtYoz($('vaqt'), hms(s)); vaqtYoz($('qolganVaqt'), hms(s));
@@ -334,13 +355,13 @@ $('tugat').onclick = () => {
 };
 async function yubor() {
   if (!T) return; clearInterval(tick);
-  const id = T.id; T = null;
+  const id = T.id; T = null; yashir(false);
   const r = await api({a:'tugat', id});
   if (r.tugadi) return yakun(r);
   if (r.blok) return blok();
   oyna('Natija yuborilmadi', r.sabab, 'Qayta yuboriş', () => { T = {id, javoblar:{}}; yubor(); });
 }
-function yakunSahifa(...q) { ekranOchsin(); T = null; clearInterval(tick); $('oyna').classList.remove('open'); korsat('natija'); $('natijaIch').replaceChildren(...q); scrollTo(0,0); }
+function yakunSahifa(...q) { ekranOchsin(); T = null; yashir(false); clearInterval(tick); $('oyna').classList.remove('open'); korsat('natija'); $('natijaIch').replaceChildren(...q); scrollTo(0,0); }
 function natijaJadval(j) {
   const qut = el('div', '', 'nj');
   const t = el('table', '', 'nj-t'), bosh = el('tr', '');
@@ -379,7 +400,7 @@ function yakun(r) {
 function blok() { yakunSahifa(el('h2','🚫 Siz bloklandingiz'), el('p','Test oynasidan 3 marta çiqildi. Blokdan çiqariş uçun Umrbek Mamatovga murojaat qiling.')); }
 function ketdi() { if (T && !ketgan) { ketgan = Date.now(); yashir(true); } }
 async function qaytdi() {
-  if (!T || !ketgan || document.hidden) return;
+  if (!T || !ketgan || document.hidden || toraydi()) return;
   const ms = Date.now() - ketgan; ketgan = 0;
   if (ms < 1500) return yashir(false);
   await chiqishYoz();
@@ -394,9 +415,10 @@ async function chiqishYoz() {
 }
 document.addEventListener('visibilitychange', () => document.hidden ? ketdi() : qaytdi());
 addEventListener('blur', ketdi); addEventListener('focus', qaytdi);
+$('qaytish').onclick = () => { window.focus(); qaytdi(); };
 addEventListener('pagehide', ketdi); document.addEventListener('freeze', ketdi);
 /* Ayrim telefonlarda tizim oynasi hodisa yubormaydi: fokusni tez-tez tekşiramiz. */
-setInterval(() => { if (!T) return; if (!document.hasFocus() || document.hidden) ketdi(); else if (ketgan) qaytdi(); }, 150);
+setInterval(() => { if (!T) return; if (!document.hasFocus() || document.hidden || toraydi()) ketdi(); else if (ketgan) qaytdi(); }, 150);
 ['copy','cut','contextmenu','selectstart','dragstart'].forEach(ev => document.addEventListener(ev, e => { if (e.target.id !== 'pin') e.preventDefault(); }));
 document.addEventListener('keydown', e => { if (e.key === 'F12' || ((e.ctrlKey||e.metaKey) && 'cxaspui'.includes(e.key.toLowerCase()))) e.preventDefault(); });
 init();
