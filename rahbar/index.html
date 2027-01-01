@@ -245,7 +245,9 @@ async function init() {
   let yangi = false; try { yangi = !sessionStorage.getItem('korildi'); } catch (e) {}
   const r = await api({a:'info', yangi});
   if (r.ok) { try { sessionStorage.setItem('korildi','1'); } catch (e) {}
-    $('tashrif').textContent = r.tashrif; r.muassasalar.forEach(m => $('maktab').add(new Option(m, m))); }
+    $('tashrif').textContent = r.tashrif; [['Maktablar', false], ['MTTlar', true]].forEach(([nom, mtt]) => {
+      const q = r.muassasalar.filter(m => /DMTT|MTT|IRM/.test(m) === mtt); if (!q.length) return;
+      const g = document.createElement('optgroup'); g.label = nom; q.forEach(m => g.append(new Option(m, m))); $('maktab').append(g); }); }
   const och = r.ok && r.ochiq;
   $('holat').className = 'status-pill' + (och ? '' : ' closed'); $('holatText').textContent = och ? 'OÇIQ' : 'YOPIQ';
   if (!r.ok) return xato(r.sabab);
