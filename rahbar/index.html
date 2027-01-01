@@ -273,11 +273,12 @@ $('ochish').onclick = async () => {
 };
 const korsat = id => ['kirish','test','natija'].forEach(i => $(i).hidden = i !== id);
 $('boshla').onclick = async () => {
+  uyghoq = true; ekranYoq();   /* bosiş paytida: video faqat şunda boşlanadi */
   $('boshla').disabled = true; xato();
   const r = await api({a:'start', pin:$('pin').value, muassasa:$('maktab').value});
   $('boshla').disabled = false;
   if (r.tugadi) return yakun(r);
-  if (!r.ok) return r.blok ? blok() : xato(r.sabab);
+  if (!r.ok) { ekranOchsin(); return r.blok ? blok() : xato(r.sabab); }
   T = r; T.tugaydi = Date.now() + r.qoldi * 1000; T.jamiVaqt = r.qoldi; cur = 0;
   $('nom').textContent = $('fio').textContent; $('muas').textContent = $('joy').textContent;
   $('chiqishSoni').textContent = r.chiqish;
@@ -303,6 +304,20 @@ const hms = s => [s/3600, s/60%60, s%60].map(x => String(Math.floor(x)).padStart
 /* Vaqtning har bir qismi ustida nomi: soat, daqiqa, soniya. */
 const vaqtYoz = (joy, matn) => { const b = el('span', '', 'hms'); String(matn).split(':').forEach((q, i) => {
   if (i) b.append(el('span', ':', 'ayir')); const k = el('span', '', 'qism'); k.append(el('span', ['soat','daqiqa','soniya'][i], 'nomi'), el('span', q)); b.append(k); }); joy.replaceChildren(b); };
+/* Test tugaguncha telefon ekrani öçmasin: Wake Lock va (uni bilmaydigan brauzerlar uçun) körinmas video. */
+const uyVideo = Object.assign(document.createElement('video'), { src:'assets/uyghoq.mp4', loop:true, playsInline:true, preload:'auto' });
+uyVideo.setAttribute('playsinline', ''); uyVideo.setAttribute('aria-hidden', 'true');
+uyVideo.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none';
+document.body.append(uyVideo);
+let uyghoq = false, qulf = null;
+async function ekranYoq() {
+  if (!uyghoq || document.hidden) return;
+  if (uyVideo.paused) { const p = uyVideo.play(); if (p) p.catch(() => {}); }
+  try { if ('wakeLock' in navigator && (!qulf || qulf.released)) { qulf = await navigator.wakeLock.request('screen'); if (!uyghoq) qulf.release(); } } catch (e) {}
+}
+function ekranOchsin() { uyghoq = false; uyVideo.pause(); if (qulf) qulf.release().catch(() => {}); qulf = null; }
+setInterval(ekranYoq, 4000);
+['visibilitychange','click','touchend'].forEach(h => document.addEventListener(h, ekranYoq));
 const yashir = h => document.body.classList.toggle('yashirin', h);
 function sanoq() {
   const s = Math.max(0, Math.ceil((T.tugaydi - Date.now())/1000));
@@ -325,7 +340,7 @@ async function yubor() {
   if (r.blok) return blok();
   oyna('Natija yuborilmadi', r.sabab, 'Qayta yuboriş', () => { T = {id, javoblar:{}}; yubor(); });
 }
-function yakunSahifa(...q) { T = null; clearInterval(tick); $('oyna').classList.remove('open'); korsat('natija'); $('natijaIch').replaceChildren(...q); scrollTo(0,0); }
+function yakunSahifa(...q) { ekranOchsin(); T = null; clearInterval(tick); $('oyna').classList.remove('open'); korsat('natija'); $('natijaIch').replaceChildren(...q); scrollTo(0,0); }
 function yakun(r) {
   const sarf = el('div', ''); vaqtYoz(sarf, r.vaqt);
   yakunSahifa(el('h2','Test yakunlandi'), el('div', Math.round(100*r.togri/r.jami) + '%', 'big'),
