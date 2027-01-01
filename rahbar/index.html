@@ -35,6 +35,58 @@ input{user-select:text;-webkit-user-select:text}
   .question-footer .btn{flex:1}
   .brand-title span{display:none}
 }
+
+/* ===== Jonli bezak ===== */
+body::before{opacity:.7;filter:none}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,rgba(79,70,229,.28),rgba(13,148,136,.18) 50%,rgba(245,158,11,.22))}
+[data-theme="dark"] body::before{opacity:.14}
+.topbar{background:linear-gradient(90deg,#312e81,#0f766e,#312e81);background-size:200% 100%;animation:oqim 10s linear infinite;border:0}
+.topbar .brand,.topbar .brand-title strong,.topbar .brand-title span{color:#fff}
+.topbar .brand-mark{background:linear-gradient(135deg,#f59e0b,#f43f5e)}
+.topbar .icon-btn{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35)}
+.topbar .status-pill{background:#fff}
+.hero-left{background:linear-gradient(135deg,#4338ca,#7c3aed 35%,#0d9488 75%,#0891b2);background-size:250% 250%;animation:oqim 12s ease infinite,chiq .6s ease both;color:#fff;border:0;box-shadow:0 22px 44px -18px rgba(67,56,202,.65)}
+.hero-left::before{background:linear-gradient(90deg,#fbbf24,#f43f5e,#22d3ee,#a3e635,#fbbf24);background-size:200% 100%;animation:oqim 4s linear infinite}
+.hero-left::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-70px;top:-70px;background:radial-gradient(circle,rgba(253,224,71,.55),transparent 70%);animation:suz 7s ease-in-out infinite;pointer-events:none}
+.hero-left>*{position:relative;z-index:1}
+.hero-left h1{color:#fff}
+.hero-left h1 span{color:#fde047}
+.hero-left .hero-desc{color:#eef2ff}
+.hero-left .eyebrow{background:rgba(255,255,255,.18);color:#fff}
+.hero-left .kpi-card{border:0;color:#fff;box-shadow:0 10px 20px -10px rgba(0,0,0,.45);animation:chiq .6s ease both}
+.hero-left .kpi-card:nth-child(1){background:linear-gradient(135deg,#f59e0b,#f97316)}
+.hero-left .kpi-card:nth-child(2){background:linear-gradient(135deg,#ec4899,#e11d48);animation-delay:.12s}
+.hero-left .kpi-card:nth-child(3){background:linear-gradient(135deg,#10b981,#059669);animation-delay:.24s}
+.hero-left .kpi-value,.hero-left .kpi-label{color:#fff}
+.hero-left .notice-strip{background:#fffbeb;color:#78350f;margin-top:16px;margin-bottom:0}
+.gate-card{border:2px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,#6366f1,#14b8a6,#f59e0b,#ec4899) border-box;box-shadow:0 22px 44px -20px rgba(15,23,42,.4);animation:chiq .6s .15s ease both}
+.gate-head h2{background:linear-gradient(90deg,#4f46e5,#0d9488);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.field select:focus,.field input:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.22)}
+.btn-primary{background:linear-gradient(90deg,#4f46e5,#0d9488,#4f46e5);background-size:200% 100%;animation:oqim 5s linear infinite;box-shadow:0 10px 22px -8px rgba(79,70,229,.65)}
+.btn-primary:hover:not(:disabled){background-color:transparent;transform:translateY(-2px)}
+.btn:active:not(:disabled),.option-btn:active,.map-btn:active{transform:scale(.97)}
+.pin-wrap{position:relative}
+.field .pin-wrap input#pin{width:100%;padding-left:48px;padding-right:48px}
+.koz{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:10px;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#6366f1,#14b8a6)}
+.koz .yopiq-koz{display:none}.koz[aria-pressed="true"] .yopiq-koz{display:block}.koz[aria-pressed="true"] .ochiq-koz{display:none}
+.who{animation:chiq .4s ease both}
+.exam-topbar,.question-card,.map-panel{animation:chiq .45s ease both}
+.question-card{border-top:5px solid #6366f1}
+.progress-fill{background:linear-gradient(90deg,#6366f1,#14b8a6,#f59e0b);transition:width .35s ease}
+.option-btn{transition:transform .15s,border-color .15s,background .15s}
+.option-btn:nth-child(1) .opt-key{background:#dbeafe;color:#1d4ed8}
+.option-btn:nth-child(2) .opt-key{background:#ede9fe;color:#6d28d9}
+.option-btn:nth-child(3) .opt-key{background:#fef3c7;color:#b45309}
+.option-btn:nth-child(4) .opt-key{background:#ffe4e6;color:#be123c}
+.option-btn.selected{border-color:#6366f1;background:linear-gradient(90deg,rgba(99,102,241,.18),rgba(20,184,166,.14))}
+.option-btn.selected .opt-key{background:#4f46e5;color:#fff}
+.qolgan{display:block;margin-top:14px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#4f46e5,#0d9488);color:#fff;font-size:.9rem}
+.qolgan b{display:block;font-size:2rem;font-variant-numeric:tabular-nums}
+#natija .panel-card{animation:chiq .5s ease both;border-top:6px solid #6366f1}
+@keyframes oqim{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+@keyframes chiq{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes suz{50%{transform:translate(-26px,30px) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -65,7 +117,12 @@ input{user-select:text;-webkit-user-select:text}
       <div class="field"><label for="maktab"><span>1. Taʼlim muassasasi</span></label>
         <select id="maktab"><option value="">Tanlang...</option></select></div>
       <div class="field"><label for="pin"><span>2. PIN-kod</span></label>
-        <input id="pin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••" disabled></div>
+        <div class="pin-wrap"><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••" disabled>
+          <button type="button" class="koz" id="koz" aria-label="PIN-kodni körsatiş" aria-pressed="false">
+            <svg class="ochiq-koz" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="yopiq-koz" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.1A10.9 10.9 0 0 1 12 5c7 0 11 7 11 7a18 18 0 0 1-3.2 4M6.6 6.6C3 8.8 1 12 1 12s4 7 11 7a10 10 0 0 0 5.4-1.6"/></svg>
+          </button></div></div>
+      <button type="button" class="btn btn-primary btn-block" id="ochish" disabled style="margin-bottom:12px">F.I.Ş. ni oçiş</button>
       <div class="who" id="kim" hidden><b id="fio"></b><span id="joy"></span></div>
       <button type="button" class="btn btn-primary btn-block" id="boshla" disabled>Testni boşlaş</button>
     </aside>
@@ -101,7 +158,7 @@ input{user-select:text;-webkit-user-select:text}
 <section class="container view" id="natija" hidden><div class="panel-card" id="natijaIch" style="max-width:560px;margin:0 auto;text-align:center"></div></section>
 </main>
 <div class="modal-overlay" id="oyna"><div class="modal-box">
-  <h3 id="oh"></h3><p id="op"></p>
+  <h3 id="oh"></h3><p id="op"></p><div class="qolgan" id="qolgan" hidden>Qolgan vaqt<b id="qolganVaqt"></b></div>
   <div style="display:flex;gap:10px;justify-content:center;margin-top:18px">
     <button type="button" class="btn btn-outline btn-sm" id="oy" hidden>Yöq</button>
     <button type="button" class="btn btn-primary btn-sm" id="ob">Tuşundim</button>
@@ -156,7 +213,7 @@ input{user-select:text;-webkit-user-select:text}
 /* Savollar, PIN va natijalar faqat serverda. */
 const API = 'https://script.google.com/macros/s/AKfycbzKtY7qU7wGUpxY_HposOTy7sYlnhPveioSKaMuvGLyfz4aQ2UM4X1_v9VZAO6SIq6HDg/exec';
 const $ = id => document.getElementById(id);
-let T = null, cur = 0, tick = null, ketgan = 0, tanaffusda = false;
+let soragan = 0, T = null, cur = 0, tick = null, ketgan = 0, tanaffusda = false;
 async function api(d) {
   for (let i = 0; i < 3; i++) {
     try { const r = await fetch(API, {method:'POST', body:JSON.stringify(d)}); return await r.json(); }
@@ -167,6 +224,7 @@ async function api(d) {
 const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
 const xato = t => { $('xato').textContent = t || ''; $('xato').hidden = !t; };
 function oyna(h, p, btn, ok, yoq) {
+  $('qolgan').hidden = true;
   $('oh').textContent = h; $('op').textContent = p; $('ob').textContent = btn || 'Tuşundim'; $('oy').hidden = !yoq;
   $('oyna').classList.add('open');
   $('ob').onclick = () => { $('oyna').classList.remove('open'); ok && ok(); };
@@ -184,16 +242,22 @@ async function init() {
   $('soni').textContent = r.soni; $('daqiqa').textContent = r.daqiqa;
   if (!r.ochiq) { $('maktab').disabled = true; xato('Test hozir yopiq.'); }
 }
-let soragan = '';
-$('maktab').onchange = () => { $('pin').value = ''; $('pin').disabled = !$('maktab').value; $('kim').hidden = true; $('boshla').disabled = true; xato(); };
-$('pin').oninput = async () => {
-  const p = $('pin').value.replace(/\D/g,''); $('pin').value = p; soragan = p;
-  $('kim').hidden = true; $('boshla').disabled = true; xato();
-  if (p.length !== 6) return;
-  const r = await api({a:'kim', pin:p, muassasa:$('maktab').value});
-  if (soragan !== p) return;
-  if (!r.ok) return xato(r.sabab);
-  $('fio').textContent = r.fio; $('joy').textContent = r.muassasa; $('kim').hidden = false; $('boshla').disabled = false;
+function tozala() { soragan++; $('kim').hidden = true; $('boshla').disabled = true; $('ochish').hidden = false; $('ochish').disabled = $('pin').value.length !== 6; xato(); }
+$('maktab').onchange = () => { $('pin').value = ''; $('pin').disabled = !$('maktab').value; tozala(); };
+$('pin').oninput = () => { $('pin').value = $('pin').value.replace(/\D/g,''); tozala(); };
+$('pin').onkeydown = e => { if (e.key === 'Enter' && !$('ochish').disabled && !$('ochish').hidden) $('ochish').click(); };
+$('koz').onclick = () => {
+  const och = $('pin').type === 'password';
+  $('pin').type = och ? 'text' : 'password';
+  $('koz').setAttribute('aria-pressed', och);
+  $('koz').setAttribute('aria-label', och ? 'PIN-kodni yaşiriş' : 'PIN-kodni körsatiş');
+};
+$('ochish').onclick = async () => {
+  const n = ++soragan; $('ochish').disabled = true; xato();
+  const r = await api({a:'kim', pin:$('pin').value, muassasa:$('maktab').value});
+  if (n !== soragan) return;
+  if (!r.ok) { $('ochish').disabled = false; return xato(r.sabab); }
+  $('fio').textContent = r.fio; $('joy').textContent = r.muassasa; $('kim').hidden = false; $('boshla').disabled = false; $('ochish').hidden = true;
 };
 const korsat = id => ['kirish','test','natija'].forEach(i => $(i).hidden = i !== id);
 $('boshla').onclick = async () => {
@@ -226,7 +290,7 @@ function chiz() {
 const yashir = h => { $('savol').style.visibility = $('variantlar').style.visibility = h ? 'hidden' : ''; };
 function sanoq() {
   const s = Math.max(0, Math.ceil((T.tugaydi - Date.now())/1000));
-  $('vaqt').textContent = Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+  $('vaqt').textContent = $('qolganVaqt').textContent = Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
   $('vaqt').classList.toggle('danger', s < 120);
   if (!s) yubor();
 }
@@ -235,6 +299,7 @@ $('keyingi').onclick = () => { cur++; chiz(); };
 $('tugat').onclick = () => {
   const b = T.savollar.length - Object.keys(T.javoblar).length;
   oyna('Testni yakunlaysizmi?', b ? b + ' ta savolga javob berilmagan.' : 'Barça savollarga javob berdingiz.', 'Ha, yakunlayman', yubor, true);
+  $('qolgan').hidden = false; sanoq();
 };
 async function yubor() {
   if (!T) return; clearInterval(tick);
