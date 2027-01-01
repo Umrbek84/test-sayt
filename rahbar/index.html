@@ -257,7 +257,7 @@ async function init() {
   $('holat').className = 'status-pill' + (och ? '' : ' closed'); $('holatText').textContent = och ? 'OÇIQ' : 'YOPIQ';
   if (!r.ok) return xato(r.sabab);
   $('soni').textContent = r.soni; vaqtYoz($('daqiqa'), hms(r.daqiqa * 60));
-  if (!r.ochiq) { $('maktab').disabled = true; xato('Test hozir yopiq.'); }
+  if (!r.ochiq) xato('Test hozir yopiq. Topşirgan bölsangiz, natijangizni PIN-kod bilan körişingiz mumkin.');
 }
 function tozala() { soragan++; $('kim').hidden = true; $('boshla').disabled = true; $('ochish').hidden = false; $('ochish').disabled = $('pin').value.length !== 6; xato(); }
 $('maktab').onchange = () => { $('pin').value = ''; $('pin').disabled = !$('maktab').value; tozala(); };
@@ -275,6 +275,8 @@ $('ochish').onclick = async () => {
   if (n !== soragan) return;
   if (!r.ok) { $('ochish').disabled = false; return xato(r.sabab); }
   $('fio').textContent = r.fio; $('joy').textContent = r.muassasa + (r.lavozim ? ' – ' + r.lavozim : ''); $('boshla').textContent = r.nom + 'ni boşlaş'; $('kim').hidden = false; $('boshla').disabled = false; $('ochish').hidden = true;
+  if (r.davom) $('boshla').textContent = 'Testni davom ettiriş';
+  if (r.natija) yakun(r.natija);
 };
 const korsat = id => ['kirish','test','natija'].forEach(i => $(i).hidden = i !== id);
 $('boshla').onclick = async () => {
@@ -389,12 +391,23 @@ function natijaJadval(j) {
   qut.append(t, el('h3', 'Savollar böyiça'), tor, izoh);
   return qut;
 }
+function vaqtKartasi(r) {
+  const sarf = el('b', ''), q = el('div', '', 'nv'), sv = r.sv || {};
+  vaqtYoz(sarf, r.vaqt);
+  [['📅 Sana', sv.sana], ['▶️ Boşlandi', sv.boshladi], ['⏹️ Tugadi', sv.tugatdi], ['⏱️ Sarflangan vaqt', sarf]].forEach(([nom, x]) => {
+    if (!x) return;
+    const k = el('div', '', 'nv-k');
+    k.append(el('span', nom), typeof x === 'string' ? el('b', x) : x); q.append(k);
+  });
+  return q;
+}
 function yakun(r) {
-  const sarf = el('div', ''); vaqtYoz(sarf, r.vaqt);
-  yakunSahifa(el('h2','Test yakunlandi'), el('div', Math.round(100*r.togri/r.jami) + '%', 'big'), el('p', 'Sarflangan vaqt:'), sarf);
+  yakunSahifa(el('h2','Test yakunlandi'), el('p', $('fio').textContent + ' · ' + $('joy').textContent, 'nv-kim'), el('div', Math.round(100*r.togri/r.jami) + '%', 'big'), vaqtKartasi(r));
   if (r.jadval) $('natijaIch').append(natijaJadval(r.jadval));
   $('natijaIch').append(el('p', (r.test > 1 ? 'Çiqiş testi' : 'Kiriş testi') + ' natijasi saqlandi.'));
   if (r.test === 1) $('natijaIch').append(el('p', 'Öqib çiqqaç, çiqiş testiga sizga berilgan alohida PIN-kod bilan kiring.'));
+  const qayta = el('button', 'Boş sahifaga qaytiş', 'btn btn-outline btn-sm'); qayta.type = 'button'; qayta.onclick = () => location.reload();
+  $('natijaIch').append(qayta);
 }
 function blok() { yakunSahifa(el('h2','🚫 Siz bloklandingiz'), el('p','Test oynasidan 3 marta çiqildi. Blokdan çiqariş uçun Umrbek Mamatovga murojaat qiling.')); }
 function ketdi() { if (T && !ketgan) { ketgan = Date.now(); yashir(true); } }
