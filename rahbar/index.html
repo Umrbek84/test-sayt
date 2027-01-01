@@ -30,6 +30,7 @@ input{user-select:text;-webkit-user-select:text}
   .container{width:calc(100% - 20px)}
   .hero-left h1{font-size:1.45rem}
   .kpi-row{grid-template-columns:repeat(3,1fr)}
+  .kpi-value#daqiqa{font-size:1.05rem}
   .exam-topbar{flex-wrap:wrap;gap:10px}
   .exam-telemetry{flex-wrap:wrap}
   .question-footer .btn{flex:1}
@@ -112,7 +113,7 @@ body.yashirin #savol,body.yashirin .option-btn{transition:none!important}
       <p class="hero-desc">Prezident Murojaatnomasi va PF–265-son Farmon böyiça maktab va MTT rahbarlari uçun. Natija <strong>100 foizlik</strong> hisobda körsatiladi.</p>
       <div class="kpi-row">
         <div class="kpi-card"><span class="kpi-value" id="soni">30</span><span class="kpi-label">Savol</span></div>
-        <div class="kpi-card"><span class="kpi-value" id="daqiqa">40</span><span class="kpi-label">Daqiqa</span></div>
+        <div class="kpi-card"><span class="kpi-value" id="daqiqa">00:40:00</span><span class="kpi-label">Vaqt</span></div>
         <div class="kpi-card"><span class="kpi-value">2</span><span class="kpi-label">Ogohlantiriş</span></div>
       </div>
       <div class="notice-strip"><span>⚠️</span><span>Boşqa oyna yoki ilovaga ötmang: 2 marta ogohlantiriladi, 3-sida test bloklanadi. Avval kiriş testi, öqib çiqqaç çiqiş testi topşiriladi. Har birining PIN-kodi alohida.</span></div>
@@ -244,7 +245,7 @@ async function init() {
   const och = r.ok && r.ochiq;
   $('holat').className = 'status-pill' + (och ? '' : ' closed'); $('holatText').textContent = och ? 'OÇIQ' : 'YOPIQ';
   if (!r.ok) return xato(r.sabab);
-  $('soni').textContent = r.soni; $('daqiqa').textContent = r.daqiqa;
+  $('soni').textContent = r.soni; $('daqiqa').textContent = hms(r.daqiqa * 60);
   if (!r.ochiq) { $('maktab').disabled = true; xato('Test hozir yopiq.'); }
 }
 function tozala() { soragan++; $('kim').hidden = true; $('boshla').disabled = true; $('ochish').hidden = false; $('ochish').disabled = $('pin').value.length !== 6; xato(); }
@@ -292,10 +293,11 @@ function chiz() {
     b.type = 'button'; b.onclick = () => { cur = i; chiz(); }; return b;
   }));
 }
+const hms = s => [s/3600, s/60%60, s%60].map(x => String(Math.floor(x)).padStart(2,'0')).join(':');
 const yashir = h => document.body.classList.toggle('yashirin', h);
 function sanoq() {
   const s = Math.max(0, Math.ceil((T.tugaydi - Date.now())/1000));
-  $('vaqt').textContent = $('qolganVaqt').textContent = Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+  $('vaqt').textContent = $('qolganVaqt').textContent = hms(s);
   $('vaqt').classList.toggle('danger', s < 120);
   if (!s) yubor();
 }
@@ -317,7 +319,7 @@ async function yubor() {
 function yakunSahifa(...q) { T = null; clearInterval(tick); $('oyna').classList.remove('open'); korsat('natija'); $('natijaIch').replaceChildren(...q); scrollTo(0,0); }
 function yakun(r) {
   yakunSahifa(el('h2','Test yakunlandi'), el('div', Math.round(100*r.togri/r.jami) + '%', 'big'),
-    el('p', r.jami + ' ta savoldan ' + r.togri + ' tasiga töğri javob berdingiz.'), el('p', 'Sarflangan vaqt: ' + r.daqiqa + ' daqiqa.'));
+    el('p', r.jami + ' ta savoldan ' + r.togri + ' tasiga töğri javob berdingiz.'), el('p', 'Sarflangan vaqt: ' + r.vaqt));
   $('natijaIch').append(el('p', (r.test > 1 ? 'Çiqiş testi' : 'Kiriş testi') + ' natijasi saqlandi.'));
   if (r.test === 1) $('natijaIch').append(el('p', 'Öqib çiqqaç, çiqiş testiga sizga berilgan alohida PIN-kod bilan kiring.'));
 }
