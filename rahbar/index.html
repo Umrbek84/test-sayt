@@ -68,7 +68,6 @@ input{user-select:text;-webkit-user-select:text}
         <input id="pin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••" disabled></div>
       <div class="who" id="kim" hidden><b id="fio"></b><span id="joy"></span></div>
       <button type="button" class="btn btn-primary btn-block" id="boshla" disabled>Testni boşlaş</button>
-      <p class="gate-meta-note" id="izoh"></p>
     </aside>
   </div>
 </section>
@@ -154,25 +153,11 @@ input{user-select:text;-webkit-user-select:text}
     </div>
   </footer>
 <script>
-/* Server manzili joylangaç yoziladi. Böş bölsa sahifa namuna rejimida işlaydi. */
+/* Savollar, PIN va natijalar faqat serverda. */
 const API = 'https://script.google.com/macros/s/AKfycbzKtY7qU7wGUpxY_HposOTy7sYlnhPveioSKaMuvGLyfz4aQ2UM4X1_v9VZAO6SIq6HDg/exec';
 const $ = id => document.getElementById(id);
-let T = null, cur = 0, tick = null, ketgan = 0, tanaffusda = false, nChiqish = 0;
-const NAMUNA = [
- {q:'Taʼlim sifati indeksi qaysi öquv yilidan joriy etiladi?',v:['2028/2029','2027/2028','2026/2027','2030/2031']},
- {q:'3–6 yoşda tarbiya qaysi tamoyil asosida taşkil etiladi?',v:['Şaxsiy masʼuliyat','Jamiyatga daxldorlik','Oilaviy tarbiya','Faol fuqarolik pozitsiyasi']},
- {q:'2027-yil qanday nom bilan eʼlon qiliş taklif etildi?',v:['Sifatli taʼlim va ilğor ilm-fan yili','Raqamli taʼlim yili','Pedagogni qadrlaş yili','Yoşlar yili']},
- {q:'Böş pedagogik lavozimlar qayerda eʼlon qilinadi?',v:['Tuman gazetasida','Maktab eşigida','Telegram guruhda','Yagona elektron platformada']},
- {q:'Vauçer tizimi qaysi viloyatlarda tajriba-sinovdan ötadi?',v:['Navoiy va Toşkent','Sirdaryo va Xorazm','Buxoro va Jizzax','Samarqand va Farğona']}];
+let T = null, cur = 0, tick = null, ketgan = 0, tanaffusda = false;
 async function api(d) {
-  if (!API) {
-    if (d.a === 'info') return {ok:true,tashrif:1,muassasalar:['1-maktab (namuna)'],ochiq:true,soni:30,daqiqa:40};
-    if (d.a === 'kim') return d.pin === '111111' ? {ok:true,fio:'Namunaviy Rahbar F.I.Ş.',muassasa:'1-maktab (namuna)',turi:'Maktab'} : {ok:false,sabab:'PIN-kod notöğri'};
-    if (d.a === 'start') { nChiqish = 0; return {ok:true,id:'namuna',qoldi:2400,chiqish:0,javoblar:{},tanaffus:60,savollar:NAMUNA}; }
-    if (d.a === 'chiqish') { nChiqish++; return {ok:true,chiqish:nChiqish,blok:nChiqish>=3}; }
-    if (d.a === 'tugat') return {ok:true,tugadi:true,togri:4,jami:5,daqiqa:2.4};
-    return {ok:true};
-  }
   for (let i = 0; i < 3; i++) {
     try { const r = await fetch(API, {method:'POST', body:JSON.stringify(d)}); return await r.json(); }
     catch (e) { await new Promise(s => setTimeout(s, 1500)); }
@@ -198,7 +183,6 @@ async function init() {
   if (!r.ok) return xato(r.sabab);
   $('soni').textContent = r.soni; $('daqiqa').textContent = r.daqiqa;
   if (!r.ochiq) { $('maktab').disabled = true; xato('Test hozir yopiq.'); }
-  if (!API) $('izoh').textContent = 'Namuna: PIN 111111, 5 ta savol, natija saqlanmaydi.';
 }
 let soragan = '';
 $('maktab').onchange = () => { $('pin').value = ''; $('pin').disabled = !$('maktab').value; $('kim').hidden = true; $('boshla').disabled = true; xato(); };
