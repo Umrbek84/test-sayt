@@ -63,7 +63,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .gate-head h2{background:linear-gradient(90deg,#4f46e5,#0d9488);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
 .field select:focus,.field input:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.22)}
 .btn-primary{background:linear-gradient(90deg,#4f46e5,#0d9488,#4f46e5);background-size:200% 100%;animation:oqim 5s linear infinite;box-shadow:0 10px 22px -8px rgba(79,70,229,.65)}
-.btn-primary:hover:not(:disabled){background-color:transparent;transform:translateY(-2px)}
+/* Telefonda bosilgan tugmada :hover saqlanib qoladi: fon va matn öz rangida turişi şart. */
+.btn-primary:hover:not(:disabled){background:linear-gradient(90deg,#4f46e5,#0d9488,#4f46e5);background-size:200% 100%}
+[data-theme="dark"] .btn-primary{color:#fff}
+@media(hover:hover){.btn-primary:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-2px)}}
+@media(hover:none){.option-btn:hover:not(.selected){border-color:var(--border-strong);background:var(--surface-alt)}.btn-outline:hover:not(:disabled){border-color:var(--border-strong);color:var(--ink);background:var(--surface)}}
 .btn:active:not(:disabled),.option-btn:active,.map-btn:active{transform:scale(.97)}
 .pin-wrap{position:relative}
 .field .pin-wrap input#pin{width:100%;padding-left:48px;padding-right:48px}
