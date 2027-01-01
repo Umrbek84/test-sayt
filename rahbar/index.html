@@ -269,7 +269,7 @@ $('ochish').onclick = async () => {
   const r = await api({a:'kim', pin:$('pin').value, muassasa:$('maktab').value});
   if (n !== soragan) return;
   if (!r.ok) { $('ochish').disabled = false; return xato(r.sabab); }
-  $('fio').textContent = r.fio; $('joy').textContent = r.muassasa; $('boshla').textContent = r.nom + 'ni boşlaş'; $('kim').hidden = false; $('boshla').disabled = false; $('ochish').hidden = true;
+  $('fio').textContent = r.fio; $('joy').textContent = r.muassasa + (r.lavozim ? ' – ' + r.lavozim : ''); $('boshla').textContent = r.nom + 'ni boşlaş'; $('kim').hidden = false; $('boshla').disabled = false; $('ochish').hidden = true;
 };
 const korsat = id => ['kirish','test','natija'].forEach(i => $(i).hidden = i !== id);
 $('boshla').onclick = async () => {
