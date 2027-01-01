@@ -83,6 +83,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .qolgan{display:block;margin-top:14px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#4f46e5,#0d9488);color:#fff;font-size:.9rem}
 .qolgan b{display:block;font-size:2rem;font-variant-numeric:tabular-nums}
 #natija .panel-card{animation:chiq .5s ease both;border-top:6px solid #6366f1}
+body.yashirin #savol,body.yashirin #variantlar,body.yashirin #raqamlar{visibility:hidden!important}
+body.yashirin #savol,body.yashirin .option-btn{transition:none!important}
 @keyframes oqim{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
 @keyframes chiq{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes suz{50%{transform:translate(-26px,30px) scale(1.15)}}
@@ -109,7 +111,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
         <div class="kpi-card"><span class="kpi-value" id="daqiqa">40</span><span class="kpi-label">Daqiqa</span></div>
         <div class="kpi-card"><span class="kpi-value">2</span><span class="kpi-label">Ogohlantiriş</span></div>
       </div>
-      <div class="notice-strip"><span>⚠️</span><span>Boşqa oyna yoki ilovaga ötmang: 2 marta ogohlantiriladi, 3-sida test bloklanadi.</span></div>
+      <div class="notice-strip"><span>⚠️</span><span>Boşqa oyna yoki ilovaga ötmang: 2 marta ogohlantiriladi, 3-sida test bloklanadi. Har bir rahbarga 2 marta uriniş beriladi.</span></div>
     </div>
     <aside class="gate-card">
       <div class="gate-head"><h2>Testga kiriş</h2><p>Muassasangizni tanlang va sizga berilgan 6 xonali PIN-kodni kiriting.</p></div>
@@ -286,7 +288,7 @@ function chiz() {
     b.type = 'button'; b.onclick = () => { cur = i; chiz(); }; return b;
   }));
 }
-const yashir = h => { $('savol').style.visibility = $('variantlar').style.visibility = h ? 'hidden' : ''; };
+const yashir = h => document.body.classList.toggle('yashirin', h);
 function sanoq() {
   const s = Math.max(0, Math.ceil((T.tugaydi - Date.now())/1000));
   $('vaqt').textContent = $('qolganVaqt').textContent = Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
@@ -312,6 +314,11 @@ function yakunSahifa(...q) { T = null; clearInterval(tick); $('oyna').classList.
 function yakun(r) {
   yakunSahifa(el('h2','Test yakunlandi'), el('div', Math.round(100*r.togri/r.jami) + '%', 'big'),
     el('p', r.jami + ' ta savoldan ' + r.togri + ' tasiga töğri javob berdingiz.'), el('p', 'Sarflangan vaqt: ' + r.daqiqa + ' daqiqa.'));
+  if (r.urinish < r.maks) {
+    const b = el('button', 'Qayta topşiriş', 'btn btn-primary');
+    b.type = 'button'; b.onclick = () => { korsat('kirish'); $('boshla').disabled = false; scrollTo(0,0); };
+    $('natijaIch').append(el('p', r.urinish + '-uriniş tugadi. Yana ' + (r.maks - r.urinish) + ' ta uriniş bor.'), b);
+  }
 }
 function blok() { yakunSahifa(el('h2','🚫 Siz bloklandingiz'), el('p','Test oynasidan 3 marta çiqildi. Blokdan çiqariş uçun Umrbek Mamatovga murojaat qiling.')); }
 function ketdi() { if (T && !ketgan) { ketgan = Date.now(); yashir(true); } }
@@ -331,6 +338,9 @@ async function chiqishYoz() {
 }
 document.addEventListener('visibilitychange', () => document.hidden ? ketdi() : qaytdi());
 addEventListener('blur', ketdi); addEventListener('focus', qaytdi);
+addEventListener('pagehide', ketdi); document.addEventListener('freeze', ketdi);
+/* Ayrim telefonlarda tizim oynasi hodisa yubormaydi: fokusni tez-tez tekşiramiz. */
+setInterval(() => { if (!T) return; if (!document.hasFocus() || document.hidden) ketdi(); else if (ketgan) qaytdi(); }, 150);
 ['copy','cut','contextmenu','selectstart','dragstart'].forEach(ev => document.addEventListener(ev, e => { if (e.target.id !== 'pin') e.preventDefault(); }));
 document.addEventListener('keydown', e => { if (e.key === 'F12' || ((e.ctrlKey||e.metaKey) && 'cxaspui'.includes(e.key.toLowerCase()))) e.preventDefault(); });
 init();
