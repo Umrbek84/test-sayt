@@ -1531,3 +1531,22 @@ a.nav-pill { text-decoration: none; }
 
 /* "Asosiy portal" tugmasi hisoblagiçni yopib qöymasin */
 footer { padding-bottom: 84px !important; }
+
+/* Natija jadvali */
+.nj{margin:18px 0 8px;text-align:center}
+.nj h3{margin:18px 0 10px;font-size:1.05rem}
+.nj-t{width:100%;border-collapse:separate;border-spacing:0;border:2px solid #6366f1;border-radius:14px;overflow:hidden;font-size:.95rem}
+.nj-t th{background:linear-gradient(90deg,#4f46e5,#7c3aed);color:#fff;padding:10px 6px}
+.nj-t td{padding:10px 6px;border-top:1px solid rgba(99,102,241,.3);font-weight:700}
+.nj-t th:first-child,.nj-t td:first-child{text-align:left;padding-left:12px}
+.nj-b0 td{background:rgba(14,165,233,.13)}
+.nj-b1 td{background:rgba(245,158,11,.15)}
+.nj-jami td{background:rgba(99,102,241,.2);font-weight:800}
+.nj-foiz{display:inline-block;min-width:3.4em;padding:3px 8px;border-radius:999px;color:#fff}
+.nj .yax{background:#16a34a}.nj .ort{background:#d97706}.nj .past{background:#dc2626}.nj .bosh{background:#64748b}
+.nj-tor{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:10px;border:2px solid #6366f1;border-radius:14px}
+.nj-k{color:#fff;border-radius:10px;padding:6px 0;line-height:1.15}
+.nj-k b{display:block;font-size:.95rem}
+.nj-k span{font-size:.85rem}
+.nj-izoh{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:.85rem}
+.nj-izoh i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}

@@ -341,10 +341,38 @@ async function yubor() {
   oyna('Natija yuborilmadi', r.sabab, 'Qayta yuboriş', () => { T = {id, javoblar:{}}; yubor(); });
 }
 function yakunSahifa(...q) { ekranOchsin(); T = null; clearInterval(tick); $('oyna').classList.remove('open'); korsat('natija'); $('natijaIch').replaceChildren(...q); scrollTo(0,0); }
+function natijaJadval(j) {
+  const qut = el('div', '', 'nj');
+  const t = el('table', '', 'nj-t'), bosh = el('tr', '');
+  ['Yönaliş', 'Töğri', 'Jami', 'Foiz'].forEach(x => bosh.append(el('th', x)));
+  t.append(bosh);
+  let tg = 0, jm = 0;
+  const qator = (nom, a, b, sinf) => {
+    const p = b ? Math.round(100 * a / b) : 0, tr = el('tr', '', sinf), f = el('td', '');
+    f.append(el('span', p + '%', 'nj-foiz ' + (p >= 80 ? 'yax' : p >= 60 ? 'ort' : 'past')));
+    tr.append(el('td', nom), el('td', a), el('td', b), f); t.append(tr);
+  };
+  j.bolim.forEach((x, i) => { qator(x[0], x[1], x[2], 'nj-b' + i); tg += x[1]; jm += x[2]; });
+  qator('Jami', tg, jm, 'nj-jami');
+  const tor = el('div', '', 'nj-tor');
+  j.katak.forEach((v, i) => {
+    const k = el('div', '', 'nj-k ' + (v === 1 ? 'yax' : v === 0 ? 'past' : 'bosh'));
+    k.title = (i + 1) + '-savol: ' + (v === 1 ? 'töğri' : v === 0 ? 'notöğri' : 'javobsiz');
+    k.append(el('b', i + 1), el('span', v === 1 ? '✓' : v === 0 ? '✕' : '–'));
+    tor.append(k);
+  });
+  const izoh = el('div', '', 'nj-izoh');
+  [['yax', 'Töğri'], ['past', 'Notöğri'], ['bosh', 'Javobsiz']].forEach(([c, n]) => {
+    const x = el('span', ''); x.append(el('i', '', c), n); izoh.append(x);
+  });
+  qut.append(t, el('h3', 'Savollar böyiça'), tor, izoh);
+  return qut;
+}
 function yakun(r) {
   const sarf = el('div', ''); vaqtYoz(sarf, r.vaqt);
   yakunSahifa(el('h2','Test yakunlandi'), el('div', Math.round(100*r.togri/r.jami) + '%', 'big'),
     el('p', r.jami + ' ta savoldan ' + r.togri + ' tasiga töğri javob berdingiz.'), el('p', 'Sarflangan vaqt:'), sarf);
+  if (r.jadval) $('natijaIch').append(natijaJadval(r.jadval));
   $('natijaIch').append(el('p', (r.test > 1 ? 'Çiqiş testi' : 'Kiriş testi') + ' natijasi saqlandi.'));
   if (r.test === 1) $('natijaIch').append(el('p', 'Öqib çiqqaç, çiqiş testiga sizga berilgan alohida PIN-kod bilan kiring.'));
 }
